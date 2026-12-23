@@ -42,8 +42,8 @@
                     <div class="d-flex align-items-start gap-2">
                         <i class="bi bi-clock-fill mt-1"></i>
                         <div>
-                            <div class="fw-semibold">Operasional Senin – Jumat (08.00 – 17.00)</div>
-                            <div class="text-white-50">Kalender ketersediaan 1 bulan penuh untuk seluruh Ruang Lab dan Ruang Kelas.</div>
+                            <div class="fw-semibold">Operasional Senin – Jumat (07.30 – 17.00)</div>
+                            <div class="text-white-50">Terintegrasi Jadwal Kuliah Semester Ganjil TA. 2026/2027 STMIK AMIKOM Surakarta.</div>
                         </div>
                     </div>
                 </div>

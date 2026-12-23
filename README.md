@@ -7,7 +7,7 @@ Aplikasi berbasis **Laravel 12 + MySQL (XAMPP) + Bootstrap 5 + DomPDF** untuk me
 1. Buka **XAMPP Control Panel**, lalu klik **Start** pada **MySQL** (dan **Apache** bila ingin membuka phpMyAdmin).
 2. Klik dua kali file **`jalankan-xampp.bat`** di dalam folder `peminjaman-lab`, **atau** jalankan perintah berikut di terminal dalam folder `peminjaman-lab`:
    ```powershell
-   C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -P 3307 -u root -e "CREATE DATABASE IF NOT EXISTS peminjaman_lab;"
+   C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -P 3307 -u root -e "CREATE DATABASE IF NOT EXISTS sim_peminjaman_lab;"
    php artisan migrate:fresh --seed
    php artisan serve
    ```

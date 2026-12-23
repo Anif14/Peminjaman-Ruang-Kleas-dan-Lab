@@ -141,8 +141,8 @@
 
 <footer class="border-top py-3 mt-auto no-print">
     <div class="container d-flex flex-wrap justify-content-between small text-body-secondary gap-2">
-        <span>Portal Peminjaman Ruang Lab & Ruang Kelas Kampus</span>
-        <span>Operasional: Senin – Jumat, Pukul 08.00 – 17.00 WIB</span>
+        <span>Portal Peminjaman Ruang Lab & Kelas — STMIK AMIKOM Surakarta</span>
+        <span>Operasional: Senin – Jumat, Pukul 07.30 – 17.00 WIB</span>
     </div>
 </footer>
 

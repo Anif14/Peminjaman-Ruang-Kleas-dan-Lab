@@ -129,11 +129,11 @@
                                         <input type="text" name="lecturer_name" value="{{ $sc->lecturer_name }}" class="form-control" required>
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="form-label small fw-semibold">Jam Mulai (08:00-17:00) *</label>
+                                        <label class="form-label small fw-semibold">Jam Mulai (07:30-17:00) *</label>
                                         <input type="time" name="start_time" value="{{ substr($sc->start_time, 0, 5) }}" class="form-control" required>
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="form-label small fw-semibold">Jam Selesai (08:00-17:00) *</label>
+                                        <label class="form-label small fw-semibold">Jam Selesai (07:30-17:00) *</label>
                                         <input type="time" name="end_time" value="{{ substr($sc->end_time, 0, 5) }}" class="form-control" required>
                                     </div>
                                     <div class="col-md-6">
@@ -231,12 +231,12 @@
                     <input type="text" name="lecturer_name" class="form-control" placeholder="Nama lengkap dosen" required>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Jam Mulai (08:00-17:00) *</label>
-                    <input type="time" name="start_time" value="08:00" class="form-control" required>
+                    <label class="form-label small fw-semibold">Jam Mulai (07:30-17:00) *</label>
+                    <input type="time" name="start_time" value="07:30" class="form-control" required>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Jam Selesai (08:00-17:00) *</label>
-                    <input type="time" name="end_time" value="10:30" class="form-control" required>
+                    <label class="form-label small fw-semibold">Jam Selesai (07:30-17:00) *</label>
+                    <input type="time" name="end_time" value="09:10" class="form-control" required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label small fw-semibold">Semester</label>

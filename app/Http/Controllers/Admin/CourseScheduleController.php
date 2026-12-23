@@ -194,7 +194,7 @@ class CourseScheduleController extends Controller
         }
 
         if ($start < ScheduleConflictService::OPEN_TIME || $end > ScheduleConflictService::CLOSE_TIME) {
-            return 'Jam perkuliahan wajib berada dalam jam operasional 08.00 - 17.00.';
+            return 'Jam perkuliahan wajib berada dalam jam operasional 07.30 - 17.00.';
         }
 
         return null;

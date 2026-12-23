@@ -9,7 +9,7 @@ use Carbon\Carbon;
 
 class ScheduleConflictService
 {
-    public const OPEN_TIME = '08:00';
+    public const OPEN_TIME = '07:30';
     public const CLOSE_TIME = '17:00';
 
     public function normalizeTime(string $time): string
@@ -52,7 +52,7 @@ class ScheduleConflictService
         }
 
         if ($start < self::OPEN_TIME || $end > self::CLOSE_TIME) {
-            return 'Jam peminjaman wajib berada dalam jam operasional ruangan (08.00 - 17.00).';
+            return 'Jam peminjaman wajib berada dalam jam operasional ruangan (07.30 - 17.00).';
         }
 
         return null;

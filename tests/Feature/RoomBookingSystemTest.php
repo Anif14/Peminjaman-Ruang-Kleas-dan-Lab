@@ -113,7 +113,7 @@ class RoomBookingSystemTest extends TestCase
         $this->actingAs($sarpras)->get(route('admin.schedules.index'))->assertStatus(403);
     }
 
-    public function test_operational_hours_0800_to_1700_no_duration_limit_and_next_course_warning(): void
+    public function test_operational_hours_0730_to_1700_no_duration_limit_and_next_course_warning(): void
     {
         $this->seed(DatabaseSeeder::class);
 
@@ -128,17 +128,17 @@ class RoomBookingSystemTest extends TestCase
             'is_active' => true,
         ]);
 
-        // Akademik menginput jadwal kuliah hari Selasa pukul 09:20 - 11:50
+        // Akademik menginput jadwal kuliah hari Selasa pukul 09:20 - 11:00
         $this->actingAs($akademik)
             ->post(route('admin.schedules.store'), [
                 'room_id' => $room->id,
                 'course_code' => 'IF999',
                 'course_name' => 'Kecerdasan Buatan',
-                'lecturer_name' => 'Dr. Budi Santoso',
-                'class_group' => 'TI-5A',
+                'lecturer_name' => 'FAJAR BUDI HARTONO, M.KOM.',
+                'class_group' => 'III.F',
                 'day_of_week' => 2, // Selasa
                 'start_time' => '09:20',
-                'end_time' => '11:50',
+                'end_time' => '11:00',
                 'confirmation_note' => 'Input jadwal kuliah Selasa',
             ])
             ->assertRedirect(route('admin.schedules.index'));
@@ -146,18 +146,18 @@ class RoomBookingSystemTest extends TestCase
         $tuesday = $this->nextWeekday(2)->toDateString();
         $friday = $this->nextWeekday(5)->toDateString();
 
-        // 1. Ditolak jika sebelum 08:00 (misal 07:30 - 09:00)
+        // 1. Ditolak jika sebelum 07:30 (misal 07:00 - 09:00)
         $this->actingAs($mahasiswa)
             ->getJson(route('borrower.bookings.check-slot', [
                 'room_id' => $room->id,
                 'booking_date' => $tuesday,
-                'start_time' => '07:30',
+                'start_time' => '07:00',
                 'end_time' => '09:00',
             ]))
             ->assertOk()
             ->assertJson(['valid' => false]);
 
-        // 2. Ditolak jika bentrok dengan jadwal kuliah (09:00 - 10:00 bertabrakan dengan 09:20 - 11:50)
+        // 2. Ditolak jika bentrok dengan jadwal kuliah (09:00 - 10:00 bertabrakan dengan 09:20 - 11:00)
         $this->actingAs($mahasiswa)
             ->getJson(route('borrower.bookings.check-slot', [
                 'room_id' => $room->id,
@@ -168,12 +168,12 @@ class RoomBookingSystemTest extends TestCase
             ->assertOk()
             ->assertJson(['valid' => false, 'error_type' => 'conflict']);
 
-        // 3. Valid jika meminjam 08:00 - 09:10 DAN muncul pemberitahuan otomatis bahwa pukul 09:20 ada perkuliahan!
+        // 3. Valid jika meminjam Sesi I (07:30 - 09:10) DAN muncul pemberitahuan otomatis bahwa pukul 09:20 ada perkuliahan!
         $liveCheck = $this->actingAs($mahasiswa)
             ->getJson(route('borrower.bookings.check-slot', [
                 'room_id' => $room->id,
                 'booking_date' => $tuesday,
-                'start_time' => '08:00',
+                'start_time' => '07:30',
                 'end_time' => '09:10',
             ]));
 
@@ -185,12 +185,12 @@ class RoomBookingSystemTest extends TestCase
         $this->assertStringContainsString('Kecerdasan Buatan', $liveCheck->json('next_course_message'));
         $this->assertStringContainsString('09:20', $liveCheck->json('next_course_message'));
 
-        // Simpan pengajuan 08:00 - 09:10
+        // Simpan pengajuan 07:30 - 09:10
         $this->actingAs($mahasiswa)
             ->post(route('borrower.bookings.store'), [
                 'room_id' => $room->id,
                 'booking_date' => $tuesday,
-                'start_time' => '08:00',
+                'start_time' => '07:30',
                 'end_time' => '09:10',
                 'purpose' => 'Persiapan Presentasi Proyek',
             ])
@@ -200,13 +200,13 @@ class RoomBookingSystemTest extends TestCase
         $this->assertNotNull($createdBooking->next_course_warning);
         $this->assertStringContainsString('09:20', $createdBooking->next_course_warning);
 
-        // 4. Tanpa batas durasi maksimal: pinjam 8 jam penuh (08:00 - 16:00) pada hari Jumat yang kosong berhasil!
+        // 4. Tanpa batas durasi maksimal: pinjam seharian (07:30 - 16:30) pada hari Jumat yang kosong berhasil!
         $this->actingAs($mahasiswa)
             ->post(route('borrower.bookings.store'), [
                 'room_id' => $room->id,
                 'booking_date' => $friday,
-                'start_time' => '08:00',
-                'end_time' => '16:00',
+                'start_time' => '07:30',
+                'end_time' => '16:30',
                 'purpose' => 'Workshop Seharian Himpunan Mahasiswa',
             ])
             ->assertRedirect(route('borrower.bookings.index'));
@@ -216,6 +216,10 @@ class RoomBookingSystemTest extends TestCase
             'purpose' => 'Workshop Seharian Himpunan Mahasiswa',
             'status' => Booking::STATUS_PENDING,
         ]);
+
+        // Pastikan 12 ruang resmi + 1 ruang test = 13 ruang, dan 206 jadwal resmi + 1 jadwal test = 207 jadwal
+        $this->assertSame(13, Room::count());
+        $this->assertSame(207, CourseSchedule::count());
     }
 
     public function test_sarpras_approval_pdf_generation_and_direct_borrower_cancellation(): void
@@ -224,16 +228,16 @@ class RoomBookingSystemTest extends TestCase
 
         $dosen = User::where('role', User::ROLE_DOSEN)->firstOrFail();
         $sarpras = User::where('role', User::ROLE_SARPRAS)->firstOrFail();
-        $kelas = Room::where('type', Room::TYPE_KELAS)->firstOrFail();
+        $kelas = Room::where('code', 'R.1.4.3')->firstOrFail(); // Kamis Sesi V (14:50 - 16:30) kosong di R.1.4.3
         $thursday = $this->nextWeekday(4)->toDateString();
 
-        // Dosen mengajukan peminjaman Ruang Kelas pukul 13:00 - 15:30
+        // Dosen mengajukan peminjaman Ruang Kelas R.1.4.3 pukul 14:50 - 16:30
         $this->actingAs($dosen)
             ->post(route('borrower.bookings.store'), [
                 'room_id' => $kelas->id,
                 'booking_date' => $thursday,
-                'start_time' => '13:00',
-                'end_time' => '15:30',
+                'start_time' => '14:50',
+                'end_time' => '16:30',
                 'purpose' => 'Kuliah Tambahan Metodologi Penelitian',
             ])
             ->assertRedirect(route('borrower.bookings.index'));

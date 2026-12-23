@@ -11,7 +11,7 @@
                 <div>
                     <h1 class="h5 fw-bold mb-1">Form Pengajuan Peminjaman Ruang Lab / Kelas</h1>
                     <p class="text-body-secondary small mb-0">
-                        Operasional Senin – Jumat (08.00 – 17.00 WIB) • Tanpa batas durasi selama tidak bentrok jadwal
+                        Operasional Senin – Jumat (07.30 – 17.00 WIB) • Tanpa batas durasi selama tidak bentrok jadwal
                     </p>
                 </div>
                 <span class="badge bg-purple-soft">{{ $user->roleLabel() }}</span>
@@ -76,7 +76,7 @@
                                required>
                     </div>
                     <div class="col-md-4">
-                        <label for="start_time" class="form-label small fw-semibold">Jam Mulai (08:00 – 17:00) *</label>
+                        <label for="start_time" class="form-label small fw-semibold">Jam Mulai (07:30 – 17:00) *</label>
                         <input type="time"
                                id="start_time"
                                name="start_time"
@@ -85,7 +85,7 @@
                                required>
                     </div>
                     <div class="col-md-4">
-                        <label for="end_time" class="form-label small fw-semibold">Jam Selesai (08:00 – 17:00) *</label>
+                        <label for="end_time" class="form-label small fw-semibold">Jam Selesai (07:30 – 17:00) *</label>
                         <input type="time"
                                id="end_time"
                                name="end_time"
@@ -144,7 +144,7 @@
     <!-- Kolom Informasi Ketersediaan Jam Kosong & Jadwal Hari Tersebut -->
     <div class="col-lg-5">
         <div class="card-academic p-4 h-100">
-            <h2 class="h6 fw-bold mb-1"><i class="bi bi-clock-fill text-purple me-2"></i>Rincian Jam Kosong & Terisi (08.00 – 17.00)</h2>
+            <h2 class="h6 fw-bold mb-1"><i class="bi bi-clock-fill text-purple me-2"></i>Rincian Jam Kosong & Terisi (07.30 – 17.00)</h2>
             <p class="text-body-secondary small mb-3">Otomatis diperbarui sesuai ruangan dan tanggal yang Anda pilih</p>
 
             <div id="timelineContainer" class="small">
@@ -252,7 +252,7 @@
 
             html += '<div><div class="fw-semibold mb-2"><i class="bi bi-list-ul me-1"></i>Jadwal Terisi di Tanggal Ini:</div>';
             if (!timeline.occupied || timeline.occupied.length === 0) {
-                html += '<div class="p-3 rounded-3 bg-purple-soft text-center">Seluruh jam (08.00 – 17.00) masih kosong di ruangan ini.</div>';
+                html += '<div class="p-3 rounded-3 bg-purple-soft text-center">Seluruh jam (07.30 – 17.00) masih kosong di ruangan ini.</div>';
             } else {
                 html += '<div class="d-flex flex-column gap-2">';
                 timeline.occupied.forEach(function (item) {

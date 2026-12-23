@@ -231,7 +231,7 @@
     <!-- Daftar Ruangan Kosong & Jam Kosong per Ruangan -->
     <div class="col-lg-5">
         <div class="card-academic p-3 p-md-4 h-100">
-            <h2 class="h6 fw-bold mb-1"><i class="bi bi-door-open-fill text-success me-2"></i>Ketersediaan & Ruangan Kosong (08.00 – 17.00)</h2>
+            <h2 class="h6 fw-bold mb-1"><i class="bi bi-door-open-fill text-success me-2"></i>Ketersediaan & Ruangan Kosong (07.30 – 17.00)</h2>
             <p class="text-body-secondary small mb-3">Rincian ruang kosong penuh maupun sisa slot jam kosong di hari {{ $targetDate->translatedFormat('l') }}</p>
 
             <div class="d-flex flex-column gap-2">
@@ -255,7 +255,7 @@
 
                         <div class="small mt-2">
                             @if(empty($ra['free_slots']))
-                                <span class="text-danger">Seluruh jam 08.00 – 17.00 sudah terisi.</span>
+                                <span class="text-danger">Seluruh jam 07.30 – 17.00 sudah terisi.</span>
                             @else
                                 <span class="text-body-secondary me-1">Jam Kosong:</span>
                                 @foreach($ra['free_slots'] as $fs)

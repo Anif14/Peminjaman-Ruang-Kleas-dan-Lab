@@ -207,8 +207,8 @@
         </main>
 
         <footer class="px-4 py-3 border-top small text-body-secondary d-flex flex-wrap justify-content-between gap-2 no-print">
-            <span>Sistem Informasi Peminjaman Ruang Lab & Ruang Kelas Terintegrasi</span>
-            <span>Jam Operasional: Senin – Jumat, 08.00 – 17.00 WIB</span>
+            <span>Sistem Informasi Peminjaman Ruang Lab & Kelas — STMIK AMIKOM Surakarta</span>
+            <span>Jam Operasional: Senin – Jumat, 07.30 – 17.00 WIB</span>
         </footer>
     </div>
 </div>

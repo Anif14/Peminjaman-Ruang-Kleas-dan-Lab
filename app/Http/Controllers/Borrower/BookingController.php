@@ -54,8 +54,8 @@ class BookingController extends Controller
         }
 
         $selectedRoomId = $request->query('room_id');
-        $defaultStart = $request->query('start', '08:00');
-        $defaultEnd = $request->query('end', '10:00');
+        $defaultStart = $request->query('start', '07:30');
+        $defaultEnd = $request->query('end', '09:10');
 
         return view('borrower.bookings.create', [
             'user' => Auth::user(),

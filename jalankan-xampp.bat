@@ -4,8 +4,8 @@ echo ================================================================
 echo   SIM PEMINJAMAN RUANG LAB ^& RUANG KELAS (LARAVEL + MYSQL XAMPP)
 echo ================================================================
 echo.
-echo [1/3] Memastikan database MySQL 'peminjaman_lab' tersedia di XAMPP (Port 3307)...
-"C:\xampp\mysql\bin\mysql.exe" -h 127.0.0.1 -P 3307 -u root -e "CREATE DATABASE IF NOT EXISTS peminjaman_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+echo [1/3] Memastikan database MySQL 'sim_peminjaman_lab' tersedia di XAMPP (Port 3307)...
+"C:\xampp\mysql\bin\mysql.exe" -h 127.0.0.1 -P 3307 -u root -e "CREATE DATABASE IF NOT EXISTS sim_peminjaman_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 if %ERRORLEVEL% NEQ 0 (
     echo.
     echo [PERHATIAN] MySQL XAMPP belum menyala!

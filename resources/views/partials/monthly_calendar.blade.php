@@ -5,7 +5,7 @@
             <h2 class="h5 fw-bold mb-0">
                 <i class="bi bi-calendar3 text-purple me-2"></i>Kalender Ketersediaan Bulan {{ $monthLabel }}
             </h2>
-            <small class="text-body-secondary">Pencatatan rentang 1 bulan • Hari operasional Senin – Jumat (08.00 – 17.00 WIB)</small>
+            <small class="text-body-secondary">Pencatatan rentang 1 bulan • Hari operasional Senin – Jumat (07.30 – 17.00 WIB)</small>
         </div>
 
         <form method="GET" action="{{ $filterActionUrl }}" class="d-flex flex-wrap gap-2 align-items-center">
@@ -119,7 +119,7 @@
                         <div class="mb-2">
                             <div class="small fw-semibold text-success mb-1"><i class="bi bi-check-circle me-1"></i>Jam Kosong:</div>
                             @if(empty($tl['free_slots']))
-                                <span class="small text-danger">Penuh (08.00 – 17.00 terisi semua)</span>
+                                <span class="small text-danger">Penuh (07.30 – 17.00 terisi semua)</span>
                             @else
                                 <div class="d-flex flex-wrap gap-1">
                                     @foreach($tl['free_slots'] as $fs)
@@ -218,7 +218,7 @@
                                 <div class="small fw-semibold text-success mb-1"><i class="bi bi-check-circle me-1"></i>Jam Kosong:</div>`;
 
                 if (!rm.free_slots || rm.free_slots.length === 0) {
-                    html += `<span class="small text-danger">Penuh (08.00 – 17.00 terisi semua)</span>`;
+                    html += `<span class="small text-danger">Penuh (07.30 – 17.00 terisi semua)</span>`;
                 } else {
                     html += `<div class="d-flex flex-wrap gap-1">`;
                     rm.free_slots.forEach(function (fs) {
