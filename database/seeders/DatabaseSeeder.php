@@ -45,26 +45,26 @@ class DatabaseSeeder extends Seeder
 
         // 2. Akun Peminjam (Mahasiswa menggunakan NIM, Dosen menggunakan NIDN/NIP)
         $mhs1 = User::updateOrCreate(
-            ['username' => '230101001'],
+            ['username' => '2414010005'],
             [
-                'name' => 'Rizky Pratama',
-                'email' => 'rizky.pratama@mhs.amikomsolo.ac.id',
-                'nim' => '230101001',
+                'name' => 'Anif Nur Wahid',
+                'email' => 'anif.nur@mhs.amikomsolo.ac.id',
+                'nim' => '2414010005',
                 'nidn_nip' => null,
                 'role' => User::ROLE_MAHASISWA,
                 'department' => 'Informatika',
                 'phone' => '081311223344',
                 'is_active' => true,
-                'password' => Hash::make('password123'),
+                'password' => Hash::make('Anifnur123'),
             ]
         );
 
         User::updateOrCreate(
-            ['username' => '230101002'],
+            ['username' => '2414010006'],
             [
                 'name' => 'Aulia Rahmawati',
                 'email' => 'aulia.rahma@mhs.amikomsolo.ac.id',
-                'nim' => '230101002',
+                'nim' => '2414010006',
                 'nidn_nip' => null,
                 'role' => User::ROLE_MAHASISWA,
                 'department' => 'Informatika',

@@ -90,11 +90,13 @@ Nyalakan **MySQL** (serta **Apache** jika menggunakan phpMyAdmin) melalui **XAMP
 
 ---
 
-## Daftar Akun Uji Coba (4 Role)
+## Pengelolaan Akun Pengguna (4 Role)
 
-| Role | Identitas Login | Kata Sandi | Antarmuka & Wewenang |
-| :--- | :--- | :--- | :--- |
-| **Bagian Akademik** | `akademik` | `password123` | Sidebar Kiri — Kelola Jadwal Perkuliahan Utama (Kelas & Lab), Kelola Akun Mahasiswa (NIM) & Dosen (NIDN/NIP) |
-| **Admin Sarpras** | `sarpras` | `password123` | Sidebar Kiri — CRUD Ruang Lab & Kelas, Persetujuan/Penolakan Peminjaman, Monitoring Ruang, Laporan PDF |
-| **Mahasiswa** | `230101001` *(NIM)* | `password123` | Top Navbar — Kalender 1 Bulan (Senin–Jumat), Ajukan Pinjam + Peringatan Kuliah Berikutnya, Pembatalan, Bukti PDF |
-| **Dosen** | `0412088901` *(NIDN)* | `password123` | Top Navbar — Kalender 1 Bulan (Senin–Jumat), Ajukan Pinjam + Peringatan Kuliah Berikutnya, Pembatalan, Bukti PDF |
+Seluruh akun pengguna disimpan secara terenkripsi (Bcrypt) di dalam tabel `users` pada database:
+
+- **Membuat Akun Pengelola (`akademik` / `sarpras`) Secara Aman via Terminal:**
+  ```powershell
+  php artisan admin:create
+  ```
+- **Membuat Akun Peminjam (`mahasiswa` dengan NIM / `dosen` dengan NIDN-NIP):**
+  Login sebagai **Bagian Akademik**, lalu buka menu **Akun Mahasiswa & Dosen** pada sidebar kiri.

@@ -112,57 +112,8 @@
                 </button>
             </form>
 
-            <!-- Panduan Akun Demo (Memudahkan Pengujian 4 Role) -->
-            <div class="accordion" id="demoAccountsAccordion">
-                <div class="accordion-item border rounded-3 overflow-hidden">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed py-2 px-3 small fw-semibold bg-purple-soft" type="button" data-bs-toggle="collapse" data-bs-target="#demoCollapse">
-                            <i class="bi bi-key-fill me-2"></i>Daftar Akun Uji Coba (4 Role Sistem)
-                        </button>
-                    </h2>
-                    <div id="demoCollapse" class="accordion-collapse collapse" data-bs-parent="#demoAccountsAccordion">
-                        <div class="accordion-body p-3 small">
-                            <div class="table-responsive">
-                                <table class="table table-sm align-middle mb-1">
-                                    <thead>
-                                        <tr>
-                                            <th>Role</th>
-                                            <th>Identitas Login</th>
-                                            <th>Password</th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><span class="badge bg-purple-soft">Akademik</span></td>
-                                            <td><code>akademik</code></td>
-                                            <td><code>password123</code></td>
-                                            <td><button type="button" class="btn btn-xs btn-outline-purple py-0 px-2" onclick="fillDemo('akademik')">Isi</button></td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge bg-purple-soft">Sarpras</span></td>
-                                            <td><code>sarpras</code></td>
-                                            <td><code>password123</code></td>
-                                            <td><button type="button" class="btn btn-xs btn-outline-purple py-0 px-2" onclick="fillDemo('sarpras')">Isi</button></td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge text-bg-secondary">Mahasiswa (NIM)</span></td>
-                                            <td><code>230101001</code></td>
-                                            <td><code>password123</code></td>
-                                            <td><button type="button" class="btn btn-xs btn-outline-purple py-0 px-2" onclick="fillDemo('230101001')">Isi</button></td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge text-bg-info">Dosen (NIDN)</span></td>
-                                            <td><code>0412088901</code></td>
-                                            <td><code>password123</code></td>
-                                            <td><button type="button" class="btn btn-xs btn-outline-purple py-0 px-2" onclick="fillDemo('0412088901')">Isi</button></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="pt-3 border-top text-center small text-body-secondary">
+                <i class="bi bi-shield-lock me-1 text-purple"></i>Gunakan akun terdaftar dari Bagian Akademik (BAAIK) untuk mengakses layanan peminjaman ruangan.
             </div>
         </div>
     </div>
@@ -170,11 +121,5 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/app-ui.js') }}?v=2"></script>
-<script>
-    function fillDemo(id) {
-        document.getElementById('identity').value = id;
-        document.getElementById('password').value = 'password123';
-    }
-</script>
 </body>
 </html>

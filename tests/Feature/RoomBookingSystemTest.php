@@ -39,8 +39,8 @@ class RoomBookingSystemTest extends TestCase
             ->assertRedirect(route('admin.dashboard'));
         $this->post('/logout');
 
-        // 3. Mahasiswa via NIM
-        $this->post('/login', ['identity' => '230101001', 'password' => 'password123'])
+        // 3. Mahasiswa via NIM (Anif Nur Wahid)
+        $this->post('/login', ['identity' => '2414010005', 'password' => 'Anifnur123'])
             ->assertRedirect(route('borrower.calendar'));
         $this->post('/logout');
 
@@ -301,5 +301,26 @@ class RoomBookingSystemTest extends TestCase
         $this->actingAs($mahasiswa)->get(route('borrower.bookings.create'))->assertOk();
         $this->actingAs($mahasiswa)->get(route('borrower.bookings.index'))->assertOk();
         $this->actingAs($mahasiswa)->getJson(route('calendar.day-details'))->assertOk();
+    }
+
+    public function test_secure_artisan_admin_create_command_creates_encrypted_admin(): void
+    {
+        $this->artisan('admin:create', [
+            '--role' => 'sarpras',
+            '--name' => 'Petugas Sarpras Utama',
+            '--username' => 'sarpras_utama',
+            '--nip' => '199203042022011009',
+            '--email' => 'sarpras.utama@amikomsolo.ac.id',
+            '--department' => 'Unit Sarpras',
+            '--password' => 'SarprasAman2026',
+        ])->assertExitCode(0);
+
+        $this->assertDatabaseHas('users', [
+            'username' => 'sarpras_utama',
+            'role' => User::ROLE_SARPRAS,
+        ]);
+
+        $this->post('/login', ['identity' => 'sarpras_utama', 'password' => 'SarprasAman2026'])
+            ->assertRedirect(route('admin.dashboard'));
     }
 }
