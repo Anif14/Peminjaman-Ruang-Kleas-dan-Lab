@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedInteger('participants_count')->nullable();
             $table->string('status')->default('pending')->index(); // pending, approved, rejected, cancelled
             $table->text('status_note')->nullable();
-            $table->string('next_course_warning')->nullable();
+            $table->text('next_course_warning')->nullable();
             $table->foreignId('verified_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('verified_at')->nullable();
             $table->timestamp('cancelled_at')->nullable();
